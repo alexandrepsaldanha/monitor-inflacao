@@ -37,10 +37,10 @@ Com o resultado, o acumulado em 12 meses foi a 4,63%, acima do teto de 4,5%, e o
 
 | Mês | SARIMA (%) | Intervalo de 80% | Focus, mediana (%) | Acumulado em 12 meses, SARIMA (%) |
 |---|---:|---:|---:|---:|
-| nov/26 | 0,30 | -0,04 a 0,65 | 0,37 | 4,76 |
-| dez/26 | 0,46 | 0,07 a 0,84 | 0,64 | 4,89 |
-| jan/27 | 0,39 | -0,01 a 0,78 | 0,63 | 4,95 |
-| fev/27 | 0,60 | 0,20 a 1,00 | 0,83 | 4,84 |
+| nov/26 | 0,30 | -0,04 a 0,65 | 0,36 | 4,76 |
+| dez/26 | 0,46 | 0,07 a 0,84 | 0,68 | 4,89 |
+| jan/27 | 0,39 | -0,01 a 0,78 | 0,66 | 4,95 |
+| fev/27 | 0,60 | 0,20 a 1,00 | 0,85 | 4,84 |
 | mar/27 | 0,54 | 0,14 a 0,94 | 0,55 | 4,49 |
 | abr/27 | 0,46 | 0,06 a 0,87 | 0,50 | 4,28 |
 
@@ -54,7 +54,7 @@ Previsões um passo à frente nos últimos 36 meses, em pontos percentuais. A me
 |---|---:|---:|---:|
 | Mediana do Focus | 0,157 | 0,119 | -0,019 |
 | Sazonal simples | 0,260 | 0,210 | -0,018 |
-| SARIMA | 0,313 | 0,231 | 0,031 |
+| SARIMA | 0,314 | 0,232 | 0,031 |
 
 ## Precisão do Focus
 
