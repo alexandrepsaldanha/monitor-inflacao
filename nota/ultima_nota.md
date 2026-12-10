@@ -54,7 +54,7 @@ Previsões um passo à frente nos últimos 36 meses, em pontos percentuais. A me
 |---|---:|---:|---:|
 | Mediana do Focus | 0,157 | 0,119 | -0,019 |
 | Sazonal simples | 0,260 | 0,210 | -0,018 |
-| SARIMA | 0,314 | 0,232 | 0,031 |
+| SARIMA | 0,313 | 0,231 | 0,031 |
 
 ## Precisão do Focus
 
