@@ -1,13 +1,13 @@
-# Monitor de inflação: IPCA de out/26
+# Monitor de inflação: IPCA de nov/26
 
 *Atualizado automaticamente após a divulgação do IPCA pelo IBGE.*
 
 ## Destaques
 
-- **IPCA de out/26: 0,14%.** A mediana do Focus coletada no meio do mês esperava 0,32%: surpresa de -0,18 p.p.
-- **Acumulado em 12 meses: 4,63%**, para uma meta de 3,0% e teto de 4,5% (acima do teto).
-- **Acumulado no ano: 4,10%.**
-- **Inflação projetada para os próximos 12 meses (SARIMA, até out/27): 5,07%.**
+- **IPCA de nov/26: 0,36%.** A mediana do Focus coletada no meio do mês esperava 0,35%: surpresa de 0,01 p.p.
+- **Acumulado em 12 meses: 4,82%**, para uma meta de 3,0% e teto de 4,5% (acima do teto).
+- **Acumulado no ano: 4,47%.**
+- **Inflação projetada para os próximos 12 meses (SARIMA, até nov/27): 5,26%.**
 
 ## Leitura
 
@@ -23,13 +23,13 @@ Com o resultado, o acumulado em 12 meses foi a 4,63%, acima do teto de 4,5%, e o
 
 ## Contribuições por grupo
 
-| Grupo | out/26 (p.p.) | Soma dos últimos 12 meses (p.p.) |
+| Grupo | nov/26 (p.p.) | Soma dos últimos 12 meses (p.p.) |
 |---|---:|---:|
-| Alimentação e bebidas | 0,22 | 1,20 |
-| Habitação | -0,08 | 0,61 |
-| Transportes | -0,12 | 0,65 |
-| Saúde e cuidados pessoais | 0,01 | 0,72 |
-| Demais grupos | 0,11 | 1,35 |
+| Alimentação e bebidas | 0,37 | 1,57 |
+| Habitação | 0,05 | 0,57 |
+| Transportes | -0,07 | 0,53 |
+| Saúde e cuidados pessoais | -0,04 | 0,68 |
+| Demais grupos | 0,06 | 1,36 |
 
 ![Contribuições](../output/figuras/contribuicoes.png)
 
@@ -37,12 +37,12 @@ Com o resultado, o acumulado em 12 meses foi a 4,63%, acima do teto de 4,5%, e o
 
 | Mês | SARIMA (%) | Intervalo de 80% | Focus, mediana (%) | Acumulado em 12 meses, SARIMA (%) |
 |---|---:|---:|---:|---:|
-| nov/26 | 0,30 | -0,04 a 0,65 | 0,36 | 4,76 |
-| dez/26 | 0,46 | 0,07 a 0,84 | 0,68 | 4,89 |
-| jan/27 | 0,39 | -0,01 a 0,78 | 0,66 | 4,95 |
-| fev/27 | 0,60 | 0,20 a 1,00 | 0,85 | 4,84 |
-| mar/27 | 0,54 | 0,14 a 0,94 | 0,55 | 4,49 |
-| abr/27 | 0,46 | 0,06 a 0,87 | 0,50 | 4,28 |
+| dez/26 | 0,49 | 0,14 a 0,83 | 0,68 | 4,98 |
+| jan/27 | 0,40 | 0,02 a 0,78 | 0,66 | 5,05 |
+| fev/27 | 0,62 | 0,22 a 1,02 | 0,85 | 4,97 |
+| mar/27 | 0,55 | 0,15 a 0,95 | 0,55 | 4,62 |
+| abr/27 | 0,47 | 0,06 a 0,87 | 0,50 | 4,41 |
+| mai/27 | 0,42 | 0,01 a 0,82 | 0,37 | 4,24 |
 
 ![Projeção](../output/figuras/projecao.png)
 
@@ -52,15 +52,15 @@ Previsões um passo à frente nos últimos 36 meses, em pontos percentuais. A me
 
 | Modelo | RMSE | MAE | Viés |
 |---|---:|---:|---:|
-| Mediana do Focus | 0,157 | 0,119 | -0,019 |
-| Sazonal simples | 0,260 | 0,210 | -0,018 |
-| SARIMA | 0,313 | 0,231 | 0,031 |
+| Mediana do Focus | 0,157 | 0,119 | -0,020 |
+| Sazonal simples | 0,259 | 0,206 | -0,022 |
+| SARIMA | 0,314 | 0,232 | 0,028 |
 
 ## Precisão do Focus
 
-- **Surpresa de out/26: -0,12 p.p.** em relação à última pesquisa disponível antes da divulgação (0,26%), e -0,18 p.p. em relação à do meio do mês.
-- Em módulo, é a 6ª maior surpresa dos últimos 36 meses. O desvio-padrão das surpresas no período é de 0,09 p.p., e o viés médio, de 0,01 p.p.
-- O mercado superestimou o IPCA neste mês, invertendo o sinal do erro anterior.
+- **Surpresa de nov/26: 0,00 p.p.** em relação à última pesquisa disponível antes da divulgação (0,36%), e 0,01 p.p. em relação à do meio do mês.
+- Em módulo, é a 34ª maior surpresa dos últimos 36 meses. O desvio-padrão das surpresas no período é de 0,09 p.p., e o viés médio, de 0,01 p.p.
+- O mercado superestimou o IPCA pelo 2º mês seguido.
 
 ![Trajetória das expectativas](../output/figuras/trajetoria_focus.png)
 
