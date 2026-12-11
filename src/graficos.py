@@ -46,18 +46,27 @@ def _rodape(fig):
 
 def acumulado(ac: pd.DataFrame, proj_ac: pd.DataFrame | None, caminho: str, desde: str = "2017-01-01"):
     d = ac[ac["data"] >= desde]
+    # a meta (contínua desde 2025) se estende pelo horizonte da projeção
+    m = d[["data", "meta"]]
+    if proj_ac is not None:
+        m = pd.concat([m, pd.DataFrame({"data": proj_ac["data"], "meta": d["meta"].iloc[-1]})])
     fig, ax = plt.subplots(figsize=(9, 4.6))
-    ax.fill_between(d["data"], d["meta"] - 1.5, d["meta"] + 1.5, step="mid", color="#ececec",
+    ax.fill_between(m["data"], m["meta"] - 1.5, m["meta"] + 1.5, step="mid", color="#ececec",
                     label="Intervalo de tolerância da meta")
-    ax.step(d["data"], d["meta"], where="mid", color=CINZA, linewidth=1.2, linestyle="--", label="Centro da meta")
+    ax.step(m["data"], m["meta"], where="mid", color=CINZA, linewidth=1.2, linestyle="--", label="Centro da meta")
     ax.plot(d["data"], d["acum_12m"], color=AZUL, linewidth=2, label="IPCA acumulado em 12 meses")
+    ult = d.iloc[-1]
+    ax.annotate(f"{ult['acum_12m']:.2f}%".replace(".", ","), (ult["data"], ult["acum_12m"]),
+                xytext=(-4, 10), textcoords="offset points", fontsize=9, color=TINTA, fontweight="bold",
+                ha="right")
     if proj_ac is not None:
         ligacao = pd.concat([d.tail(1)[["data", "acum_12m"]], proj_ac])
         ax.plot(ligacao["data"], ligacao["acum_12m"], color=AZUL, linewidth=2, linestyle=":",
                 label="Projeção (SARIMA)")
-    ult = d.iloc[-1]
-    ax.annotate(f"{ult['acum_12m']:.2f}%".replace(".", ","), (ult["data"], ult["acum_12m"]),
-                xytext=(6, 4), textcoords="offset points", fontsize=9, color=TINTA, fontweight="bold")
+        fim = proj_ac.iloc[-1]
+        ax.annotate(f"{fim['acum_12m']:.2f}%\n({mes_ano(fim['data'])})".replace(".", ","),
+                    (fim["data"], fim["acum_12m"]), xytext=(6, 0), textcoords="offset points",
+                    fontsize=8.5, color=AZUL, fontweight="bold", va="center")
     _estilo(ax, "IPCA acumulado em 12 meses e meta de inflação", "% em 12 meses")
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
