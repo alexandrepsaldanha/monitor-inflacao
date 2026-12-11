@@ -17,7 +17,7 @@ O IPCA subiu 0,36% em novembro e levou a inflação em 12 meses a 4,82%, o terce
 
 As expectativas apontam na mesma direção. No Focus de 7/12, a mediana para o IPCA de 2027 subiu de 5,19% para 5,32%, acima do teto, e a de 2028 foi de 4,00% para 4,02%, um ponto acima da meta de 3%. O mercado não espera a inflação perto da meta nos próximos dois anos, o que caracteriza a desancoragem das expectativas.
 
-A projeção do monitor (SARIMA) para os próximos 12 meses, até novembro de 2027, está em 5,26%, em linha com o mercado. Os horizontes não são idênticos: o Focus se refere ao ano-calendário de 2027.
+A projeção do monitor (SARIMA) para os próximos 12 meses, até novembro de 2027, está em 5,26%, em linha com o mercado.
 
 *Fontes: IBGE, divulgação do IPCA de novembro de 2026; Banco Central, Boletim Focus de 7/12/2026 (expectativas anuais).*
 
