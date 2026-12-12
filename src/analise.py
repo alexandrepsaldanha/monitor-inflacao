@@ -156,6 +156,30 @@ def avaliar_fora_da_amostra(ipca: pd.DataFrame, focus: pd.DataFrame, meses: int 
     return prev, pd.DataFrame(metr)
 
 
+def efeito_base(ipca: pd.DataFrame, proximo: dict[str, float]) -> dict:
+    """Efeito base no acumulado em 12 meses.
+
+    (1 + acumulado) = (1 + acumulado anterior) × (1 + mês que entra) ÷ (1 + mês que sai).
+    O acumulado sobe quando o mês que entra supera o mesmo mês do ano anterior,
+    que sai da conta. `proximo` traz as projeções para o mês seguinte
+    (ex.: {"Focus": 0.68, "SARIMA": 0.49}).
+    """
+    s = ipca.set_index("data")["ipca"]
+    t = s.index[-1]
+    um_ano, onze = t - pd.DateOffset(years=1), t - pd.DateOffset(months=11)
+    ac = acumulado_12m(ipca).set_index("data")["acum_12m"]
+    ac_ult, ac_ant = ac.iloc[-1], ac.iloc[-2]
+    sai_prox = s.loc[onze]
+    proj = {nome: ((1 + ac_ult / 100) * (1 + v / 100) / (1 + sai_prox / 100) - 1) * 100
+            for nome, v in proximo.items() if v is not None and not np.isnan(v)}
+    return {
+        "mes": t, "entrou": s.iloc[-1], "mes_saiu": um_ano, "saiu": s.loc[um_ano],
+        "ac_anterior": ac_ant, "ac_atual": ac_ult,
+        "proximo_mes": t + pd.DateOffset(months=1), "mes_sai_prox": onze, "sai_prox": sai_prox,
+        "projecoes": dict(proximo), "ac_projetado": proj,
+    }
+
+
 def acumulado_projetado(ipca: pd.DataFrame, proj: pd.DataFrame, coluna: str) -> pd.DataFrame:
     """Acumulado em 12 meses combinando o observado com a projeção."""
     s = pd.concat([ipca.set_index("data")["ipca"], proj.set_index("data")[coluna]])

@@ -40,7 +40,22 @@ def focus_futuro(focus: pd.DataFrame, ultimo_mes) -> pd.DataFrame:
             .drop_duplicates("data", keep="last"))
 
 
-def nota(ipca, ac, contrib, proj, proj_ac, ff, prev_aval, metricas, focus_ref, prox12, surp=None) -> str:
+def secao_efeito_base(e: dict) -> str:
+    verbo = "subiu" if e["ac_atual"] > e["ac_anterior"] else "caiu" if e["ac_atual"] < e["ac_anterior"] else "ficou estável"
+    proj = "; ".join(f"com o {nome} ({br(e['projecoes'][nome])}%), iria a {br(v)}%"
+                     for nome, v in e["ac_projetado"].items())
+    proj = proj[0].upper() + proj[1:] + "." if proj else ""
+    return f"""## Efeito base
+
+O acumulado em 12 meses sobe quando o mês que entra na conta supera o mesmo mês do ano anterior, que sai dela: (1 + acumulado) = (1 + acumulado anterior) × (1 + mês que entra) ÷ (1 + mês que sai).
+
+- **{mes_ano(e['mes'])}:** entrou {br(e['entrou'])}% e saiu {br(e['saiu'])}% ({mes_ano(e['mes_saiu'])}). O acumulado {verbo}, de {br(e['ac_anterior'])}% para {br(e['ac_atual'])}%.
+- **{mes_ano(e['proximo_mes'])}:** sai da conta {br(e['sai_prox'])}% ({mes_ano(e['mes_sai_prox'])}). O acumulado sobe se o IPCA de {mes_ano(e['proximo_mes'])} ficar acima desse valor. {proj}
+"""
+
+
+def nota(ipca, ac, contrib, proj, proj_ac, ff, prev_aval, metricas, focus_ref, prox12, surp=None,
+         efeito=None) -> str:
     ult = ipca.iloc[-1]
     mes = ult["data"]
     ac_ult = ac.iloc[-1]
@@ -83,6 +98,7 @@ def nota(ipca, ac, contrib, proj, proj_ac, ff, prev_aval, metricas, focus_ref, p
 - **Acumulado no ano: {br(ac_ano)}%.**
 - **Inflação projetada para os próximos 12 meses (SARIMA, até {mes_ano(prox12['data'])}): {br(prox12['acum_12m'])}%.**
 {leitura}
+{secao_efeito_base(efeito) if efeito is not None else ""}
 ## Contribuições por grupo
 
 | Grupo | {mes_ano(mes)} (p.p.) | Soma dos últimos 12 meses (p.p.) |
@@ -176,9 +192,14 @@ def main(coletar: bool = True):
                                   meio.iloc[0] if len(meio) else None, f"{FIG}/trajetoria_focus.png")
     graficos.historico_surpresas(surp, f"{FIG}/surpresas_focus.png")
 
+    prox = proj["data"].iloc[0]
+    f_prox = ff.loc[ff["data"] == prox, "focus"]
+    efeito = analise.efeito_base(ipca, {"Focus": f_prox.iloc[0] if len(f_prox) else None,
+                                        "SARIMA": proj["sarima"].iloc[0]})
+
     with open("nota/ultima_nota.md", "w", encoding="utf-8") as fh:
         fh.write(nota(ipca, ac, contrib, proj.head(6), proj_ac.head(6), ff, prev_aval, metricas, focus_ref,
-                     proj_ac.iloc[-1], surp))
+                     proj_ac.iloc[-1], surp, efeito))
     print(f"Monitor atualizado: IPCA de {mes_ano(ipca['data'].max())}. "
           f"Maior diferença da decomposição: {conf['diferenca'].abs().max():.3f} p.p.")
 

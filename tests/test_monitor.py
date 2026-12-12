@@ -130,3 +130,17 @@ def test_monitor_completo(pasta):
     assert "IPCA de ago/26" in nota and "nan" not in nota.lower()
     meses_tabela = [l.split("|")[1].strip() for l in nota.split("## Projeção")[1].splitlines() if l.startswith("| ") and "/" in l.split("|")[1]]
     assert len(meses_tabela) == len(set(meses_tabela)) == 6
+
+
+def test_efeito_base_reproduz_acumulado():
+    import analise
+    ipca = pd.DataFrame({"data": MESES, "ipca": IPCA})
+    e = analise.efeito_base(ipca, {"SARIMA": 0.5})
+    ac = analise.acumulado_12m(ipca)
+    # a identidade do efeito base reproduz o acumulado calculado pelo produto dos 12 meses
+    reconstruido = ((1 + e["ac_anterior"] / 100) * (1 + e["entrou"] / 100) / (1 + e["saiu"] / 100) - 1) * 100
+    assert reconstruido == pytest.approx(ac["acum_12m"].iloc[-1], abs=1e-9)
+    # e a projeção do acumulado coincide com o acumulado_projetado
+    prox = pd.DataFrame({"data": [e["proximo_mes"]], "sarima": [0.5]})
+    esperado = analise.acumulado_projetado(ipca, prox, "sarima")["acum_12m"].iloc[0]
+    assert e["ac_projetado"]["SARIMA"] == pytest.approx(esperado, abs=1e-9)
