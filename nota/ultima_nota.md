@@ -21,6 +21,13 @@ A projeção do monitor (SARIMA) para os próximos 12 meses, até novembro de 20
 
 *Fontes: IBGE, divulgação do IPCA de novembro de 2026; Banco Central, Boletim Focus de 7/12/2026 (expectativas anuais).*
 
+## Efeito base
+
+O acumulado em 12 meses sobe quando o mês que entra na conta supera o mesmo mês do ano anterior, que sai dela: (1 + acumulado) = (1 + acumulado anterior) × (1 + mês que entra) ÷ (1 + mês que sai).
+
+- **nov/26:** entrou 0,36% e saiu 0,18% (nov/25). O acumulado subiu, de 4,63% para 4,82%.
+- **dez/26:** sai da conta 0,33% (dez/25). O acumulado sobe se o IPCA de dez/26 ficar acima desse valor. Com o Focus (0,68%), iria a 5,18%; com o SARIMA (0,49%), iria a 4,98%.
+
 ## Contribuições por grupo
 
 | Grupo | nov/26 (p.p.) | Soma dos últimos 12 meses (p.p.) |
