@@ -26,7 +26,7 @@ A projeção do monitor (SARIMA) para os próximos 12 meses, até novembro de 20
 O acumulado em 12 meses sobe quando o mês que entra na conta supera o mesmo mês do ano anterior, que sai dela: (1 + acumulado) = (1 + acumulado anterior) × (1 + mês que entra) ÷ (1 + mês que sai).
 
 - **nov/26:** entrou 0,36% e saiu 0,18% (nov/25). O acumulado subiu, de 4,63% para 4,82%.
-- **dez/26:** sai da conta 0,33% (dez/25). O acumulado sobe se o IPCA de dez/26 ficar acima desse valor. Com o Focus (0,68%), iria a 5,18%; com o SARIMA (0,49%), iria a 4,98%.
+- **dez/26:** sai da conta 0,33% (dez/25). O acumulado sobe se o IPCA de dez/26 ficar acima desse valor. Com o Focus (0,70%), iria a 5,20%; com o SARIMA (0,49%), iria a 4,98%.
 
 ## Contribuições por grupo
 
@@ -44,9 +44,9 @@ O acumulado em 12 meses sobe quando o mês que entra na conta supera o mesmo mê
 
 | Mês | SARIMA (%) | Intervalo de 80% | Focus, mediana (%) | Acumulado em 12 meses, SARIMA (%) |
 |---|---:|---:|---:|---:|
-| dez/26 | 0,49 | 0,14 a 0,83 | 0,68 | 4,98 |
-| jan/27 | 0,40 | 0,02 a 0,78 | 0,66 | 5,05 |
-| fev/27 | 0,62 | 0,22 a 1,02 | 0,85 | 4,97 |
+| dez/26 | 0,49 | 0,14 a 0,83 | 0,70 | 4,98 |
+| jan/27 | 0,40 | 0,02 a 0,78 | 0,67 | 5,05 |
+| fev/27 | 0,62 | 0,22 a 1,02 | 0,86 | 4,97 |
 | mar/27 | 0,55 | 0,15 a 0,95 | 0,55 | 4,62 |
 | abr/27 | 0,47 | 0,06 a 0,87 | 0,50 | 4,41 |
 | mai/27 | 0,42 | 0,01 a 0,82 | 0,37 | 4,24 |
